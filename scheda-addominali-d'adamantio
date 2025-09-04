@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Addominali D'adamantio - Trasforma il Tuo Core</title>
+  <meta name="description" content="Il metodo definitivo per ottenere addominali scolpiti. Scheda di allenamento professionale con tutorial per principianti ed intermedi.">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Franklin+Gothic+Medium:wght@400;700&family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{background:#000}
+    body{
+      font-family:'Franklin Gothic Medium',Arial,sans-serif;
+      background:#000;min-height:100vh;overflow-x:hidden;line-height:1.6;
+      position:relative;opacity:0;transition:opacity .3s ease-in-out
+    }
+    body.loaded{opacity:1}
+
+    /* Loader */
+    .page-loader{position:fixed;inset:0;background:#000;z-index:9999;display:flex;justify-content:center;align-items:center;transition:opacity .5s ease,visibility .5s ease}
+    .page-loader.hidden{opacity:0;visibility:hidden}
+    .loader-content{text-align:center;color:#FFD700}
+    .loader-icon{font-size:3rem;margin-bottom:20px;animation:pulse 1.5s infinite}
+    .loader-text{font-size:1.2rem;font-weight:600;letter-spacing:2px}
+    @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.7;transform:scale(1.1)}}
+
+    /* Sfondo mattoni illuminato dall’alto */
+    body::before{
+      content:'';position:fixed;inset:0;
+      background:
+        linear-gradient(180deg,rgba(60,60,60,.4) 0%,rgba(40,40,40,.6) 15%,rgba(25,25,25,.8) 40%,rgba(15,15,15,.9) 70%,rgba(0,0,0,.95) 100%),
+        repeating-linear-gradient(0deg,transparent,transparent 39px,rgba(0,0,0,.4) 40px,rgba(0,0,0,.4) 41px),
+        repeating-linear-gradient(90deg,transparent,transparent 99px,rgba(0,0,0,.3) 100px,rgba(0,0,0,.3) 101px),
+        linear-gradient(90deg,#1c1c1c 0%,#2c2c2c 25%,#1c1c1c 50%,#2c2c2c 75%,#1c1c1c 100%),
+        linear-gradient(0deg,#1a1a1a 0%,#2a2a2a 50%,#1a1a1a 100%);
+      background-size:100% 100%,100% 40px,200px 100%,200px 40px,200px 40px;
+      background-position:center,0 0,0 0,0 0,100px 20px;
+      z-index:-2;pointer-events:none
+    }
+    body::after{
+      content:'';position:fixed;inset:0;
+      background:radial-gradient(ellipse at center top,transparent 0%,rgba(0,0,0,.2) 30%,rgba(0,0,0,.6) 70%,rgba(0,0,0,.9) 100%);
+      z-index:-1;pointer-events:none
+    }
+
+    .container{max-width:900px;margin:0 auto;padding:40px 20px;text-align:center;position:relative;z-index:1}
+
+    /* Animazioni */
+    .fade-in{opacity:0;transform:translate3d(0,30px,0);animation:fadeInUp 1s ease forwards;will-change:opacity,transform}
+    .slide-up{opacity:0;transform:translate3d(0,80px,0);transition:all .8s cubic-bezier(.25,.46,.45,.94);will-change:opacity,transform}
+    .slide-up.visible{opacity:1;transform:translate3d(0,0,0)}
+    @keyframes fadeInUp{to{opacity:1;transform:translate3d(0,0,0)}}
+
+    /* Typography */
+    .main-headline{font-size:2.8rem;font-weight:700;color:#fff;text-shadow:0 0 8px rgba(255,255,255,.4),0 0 12px rgba(0,255,255,.3);margin-bottom:40px;animation-delay:.3s;line-height:1.2;letter-spacing:1px;position:relative;z-index:10}
+    .sub-headline{font-size:2rem;font-weight:400;color:#fff;text-shadow:0 0 6px rgba(255,255,255,.3),0 0 10px rgba(0,255,255,.2);margin:40px 0 30px;animation-delay:.9s;line-height:1.3;position:relative;z-index:10}
+    .cta-text{font-size:1.5rem;color:#fff;margin:30px 0;animation-delay:1.2s;font-weight:600;position:relative;z-index:10}
+
+    /* Video lava */
+    .video-container{position:relative;display:inline-block;margin:40px 0;animation-delay:.6s;z-index:10}
+    .video-wrapper{position:relative;border-radius:15px;overflow:hidden;box-shadow:0 0 30px rgba(255,0,0,.5)}
+    .video-wrapper::before{content:'';position:absolute;inset:-3px;background:linear-gradient(45deg,#f00,#f60,#f00,#c00);background-size:400% 400%;border-radius:18px;z-index:-1;animation:lavaFlow 3s ease-in-out infinite}
+    @keyframes lavaFlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+    .video-frame{width:560px;height:315px;max-width:100%;border:none;border-radius:15px;display:block}
+
+    /* Scheda prodotto */
+    .product-description{background:rgba(255,255,255,.05);border-radius:15px;padding:30px;margin:30px 0;animation-delay:1.6s;border:1px solid rgba(255,255,255,.1);position:relative;z-index:10;backdrop-filter:blur(5px)}
+    .product-title{font-size:1.8rem;color:#FFD700;margin-bottom:15px;font-weight:700}
+    .product-text{font-size:1.1rem;color:#fff;text-align:left;line-height:1.6}
+    .product-features{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px;margin-top:20px}
+    .feature-item{background:rgba(255,255,255,.1);padding:15px;border-radius:10px;border-left:4px solid #FFD700;backdrop-filter:blur(3px)}
+    .feature-item h4{color:#FFD700;margin-bottom:8px}
+
+    /* Problemi */
+    .problems-section{margin:50px 0;animation-delay:1.8s;position:relative;z-index:10}
+    .problems-title{font-size:2.2rem;color:#fff;text-shadow:0 0 6px rgba(255,255,255,.3);margin-bottom:40px;font-weight:700}
+    .problem-card{background:linear-gradient(135deg,rgba(255,0,0,.1),rgba(0,0,0,.4));border:1px solid rgba(255,0,0,.3);border-radius:15px;padding:30px;margin:25px 0;text-align:left;position:relative;overflow:hidden;z-index:10;backdrop-filter:blur(5px);transform:translate3d(0,0,0)}
+    .problem-card::before{content:'';position:absolute;left:0;top:0;width:5px;height:100%;background:linear-gradient(to bottom,#f00,#f60)}
+    .problem-number{position:absolute;top:-10px;right:20px;font-size:4rem;color:rgba(255,0,0,.2);font-weight:700;z-index:1}
+    .problem-title{font-size:1.6rem;color:#f44;margin-bottom:15px;font-weight:700}
+    .problem-description{font-size:1.1rem;color:#fff;margin-bottom:20px;line-height:1.6}
+    .solution-box{background:rgba(0,255,0,.1);border:1px solid rgba(0,255,0,.3);border-radius:10px;padding:20px;margin-top:15px;backdrop-filter:blur(3px)}
+    .solution-title{font-size:1.3rem;color:#0f8;margin-bottom:10px;font-weight:700}
+    .solution-text{font-size:1rem;color:#fff;line-height:1.5}
+
+    /* Premium */
+    .premium-intro{position:relative;margin:60px 0 40px;z-index:10;padding:40px 20px}
+    .premium-badge{display:inline-block;background:linear-gradient(135deg,#FFD700 0%,#FFA500 50%,#FF8C00 100%);color:#000;padding:8px 20px;border-radius:30px;font-size:.9rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;margin-bottom:20px;box-shadow:0 4px 15px rgba(255,215,0,.4),inset 0 1px 0 rgba(255,255,255,.3);animation:premiumGlow 3s ease-in-out infinite alternate}
+    @keyframes premiumGlow{0%{box-shadow:0 4px 15px rgba(255,215,0,.4),inset 0 1px 0 rgba(255,255,255,.3)}100%{box-shadow:0 8px 25px rgba(255,215,0,.6),inset 0 1px 0 rgba(255,255,255,.5)}}
+    .premium-title{font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:900;background:linear-gradient(135deg,#FFD700 0%,#FFF 30%,#FFD700 60%,#FFA500 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.2;margin-bottom:15px;text-shadow:0 0 30px rgba(255,215,0,.5);position:relative}
+    .premium-title::after{content:'';position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);width:80px;height:3px;background:linear-gradient(90deg,transparent,#FFD700,transparent)}
+    .premium-subtitle{font-family:'Inter',sans-serif;font-size:1.1rem;font-weight:300;color:rgba(255,255,255,.8);letter-spacing:1px;margin-bottom:25px;font-style:italic}
+    .premium-price{display:flex;align-items:center;justify-content:center;gap:15px;margin:20px 0}
+    .old-price{font-size:1.5rem;color:rgba(255,255,255,.5);text-decoration:line-through;font-weight:300}
+    .new-price{font-size:2.5rem;font-weight:900;background:linear-gradient(135deg,#FFD700,#FFA500);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .currency{font-size:1.8rem;vertical-align:top}
+    .limited-time{display:inline-block;background:rgba(255,0,0,.2);border:1px solid rgba(255,0,0,.5);color:#f66;padding:8px 16px;border-radius:20px;font-size:.85rem;font-weight:600;text-transform:uppercase;letter-spacing:1px;animation:urgencyPulse 2s ease-in-out infinite}
+    @keyframes urgencyPulse{0%,100%{opacity:1}50%{opacity:.7}}
+
+    /* Libro 3D */
+    .book-container{margin:40px 0;animation-delay:2s;perspective:1000px;position:relative;z-index:10}
+    .book-3d{width:220px;height:280px;margin:0 auto;position:relative;transform-style:preserve-3d;transform:rotateX(5deg) rotateY(-25deg);transition:all .4s ease;cursor:pointer}
+    .book-3d:hover{transform:rotateX(2deg) rotateY(-15deg) scale(1.05)}
+    .book-cover{position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,0,0,.3) 0%,rgba(0,0,0,.1) 100%),#1a1a1a;border-radius:8px;border:2px solid #FFD700;box-shadow:0 20px 40px rgba(0,0,0,.8),inset 0 0 20px rgba(255,215,0,.2);overflow:hidden}
+    .book-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,0,0,.4) 0%,rgba(0,0,0,.2) 30%,rgba(0,0,0,.6) 100%);display:flex;flex-direction:column;justify-content:space-between;padding:20px;color:#fff}
+    .book-title{font-size:1.4rem;font-weight:700;text-align:center;color:#FFD700;text-shadow:2px 2px 4px rgba(0,0,0,.8);margin-bottom:10px}
+    .book-subtitle{font-size:.9rem;text-align:center;color:#fff;opacity:.9;margin-bottom:20px}
+    .book-abs-graphic{flex-grow:1;display:flex;justify-content:center;align-items:center;font-size:4rem;text-shadow:2px 2px 4px rgba(0,0,0,.8)}
+    .book-author{font-size:.8rem;text-align:center;color:#ccc}
+
+    /* Pre-CTA + CTA */
+    .pre-cta-text{font-size:1.3rem;color:#fff;text-shadow:0 0 8px rgba(255,255,255,.6),0 0 12px rgba(0,255,255,.4),0 0 16px rgba(0,255,255,.3);margin:30px 0 20px;animation-delay:2.1s;font-weight:600;letter-spacing:.5px;position:relative;z-index:10}
+    .arrows-container{margin:40px 0 20px;animation-delay:2.2s;position:relative;z-index:10}
+    .arrow{color:#f00;font-size:3rem;text-shadow:0 0 5px #f00,0 0 10px #f00,0 0 15px #f00,0 0 20px #f00;animation:arrowPulse 2s ease-in-out infinite;display:inline-block;margin:0 10px}
+    @keyframes arrowPulse{0%,100%{transform:translateY(0);opacity:1}50%{transform:translateY(15px);opacity:.7}}
+    .cta-button{
+      background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(240,240,240,.9));
+      color:#000;font-size:1.4rem;font-weight:700;padding:25px 50px;border:none;border-radius:50px;cursor:pointer;text-decoration:none;display:inline-block;margin:20px 0;
+      box-shadow:0 0 15px rgba(255,255,255,.4),0 0 25px rgba(255,255,255,.2),0 8px 32px rgba(0,0,0,.3);
+      animation:breathe 3s ease-in-out infinite,fadeInUp 1s ease forwards;animation-delay:2.3s;transition:.3s;text-transform:uppercase;letter-spacing:1px;position:relative;z-index:10
+    }
+    @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+    .cta-button:hover{transform:scale(1.08)}
+
+    .section-divider{height:2px;background:linear-gradient(90deg,transparent,#FFD700,transparent);margin:50px 0;animation-delay:1.9s;position:relative;z-index:10}
+
+    /* Responsive */
+    @media (max-width:768px){
+      .main-headline{font-size:2.2rem}.sub-headline{font-size:1.6rem}
+      .video-frame{width:100%;height:250px}
+      .premium-title{font-size:2.2rem}.new-price{font-size:2rem}
+      .book-3d{width:180px;height:230px}
+      .problem-card{padding:20px;margin:15px 0}
+      .product-features{grid-template-columns:1fr}
+      .cta-button{font-size:1.2rem;padding:20px 40px}
+    }
+
+    /* Sicurezza sovrapposizioni */
+    .fade-in,.slide-up{position:relative;z-index:5;clear:both;margin-bottom:20px}
+  </style>
+</head>
+<body>
+  <!-- Loader -->
+  <div class="page-loader" id="pageLoader">
+    <div class="loader-content">
+      <div class="loader-icon">💪</div>
+      <div class="loader-text">CARICAMENTO...</div>
+    </div>
+  </div>
+
+  <div class="container">
+    <h1 class="main-headline fade-in">Smetti di essere lo Sfigato del paese</h1>
+
+    <div class="video-container fade-in">
+      <div class="video-wrapper">
+        <iframe class="video-frame" src="https://www.youtube.com/embed/QcBzLFTBpKw" title="Addominali D'adamantio - Video Presentazione" allowfullscreen loading="lazy"></iframe>
+      </div>
+    </div>
+
+    <h2 class="sub-headline fade-in">Vuoi Davvero l'addominale che ti fa Notare?</h2>
+    <p class="cta-text fade-in">Prova Subito "Addominali D'adamantio"</p>
+
+    <div class="product-description fade-in">
+      <h3 class="product-title">🔥 LA SCHEDA CHE TRASFORMA IL TUO CORE</h3>
+      <div class="product-text">
+        <p><strong>Addominali D'adamantio</strong> non è la solita scheda di addominali. È un sistema di allenamento con i <strong>migliori esercizi</strong> per sviluppare il tuo core e ottenere addominali forti e visibili.</p>
+        <div class="product-features">
+          <div class="feature-item"><h4>⚡ EFFICIENZA MASSIMA</h4><p>Solo 2-3 volte a settimana, senza perdite di tempo.</p></div>
+          <div class="feature-item"><h4>🎯 TUTORIAL INCLUSI</h4><p>Link ai video per ogni esercizio con forma di esecuzione perfetta.</p></div>
+          <div class="feature-item"><h4>📈 PER TUTTI I LIVELLI</h4><p>Adatto a principianti ed intermedi con progressioni chiare.</p></div>
+          <div class="feature-item"><h4>🧭 ZERO CONFUSIONE</h4><p>Tutto quello che devi fare, quando e come farlo.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-divider fade-in"></div>
+
+    <div class="problems-section fade-in">
+      <h2 class="problems-title">I 3 OSTACOLI che ti IMPEDISCONO di avere Addominali FORTI</h2>
+
+      <div class="problem-card slide-up">
+        <div class="problem-number">1</div>
+        <h3 class="problem-title">🚫 GRASSO ADDOMINALE OSTINATO</h3>
+        <p class="problem-description">Anche se magro, il <strong>grasso addominale</strong> può nascondere la definizione.</p>
+        <div class="solution-box">
+          <h4 class="solution-title">✅ LA SOLUZIONE</h4>
+          <p class="solution-text"><strong>Addominali D'adamantio</strong> inserisce blocchi ad alta intensità che stimolano il metabolismo e valorizzano la definizione quando il grasso scende.</p>
+        </div>
+      </div>
+
+      <div class="problem-card slide-up">
+        <div class="problem-number">2</div>
+        <h3 class="problem-title">💪 ALLENAMENTO INCOMPLETO</h3>
+        <p class="problem-description">Crunch infiniti non bastano: servono trasverso, obliqui, stabilizzatori.</p>
+        <div class="solution-box">
+          <h4 class="solution-title">✅ LA SOLUZIONE</h4>
+          <p class="solution-text">Scheda a 360° su core profondo e visibile, con progressioni efficaci.</p>
+        </div>
+      </div>
+
+      <div class="problem-card slide-up">
+        <div class="problem-number">3</div>
+        <h3 class="problem-title">🤰 POSTURA E GONFIORE</h3>
+        <p class="problem-description">Postura scorretta e gonfiore mascherano la definizione.</p>
+        <div class="solution-box">
+          <h4 class="solution-title">✅ LA SOLUZIONE</h4>
+          <p class="solution-text">Esercizi posturali mirati e consigli pratici per pancia piatta ogni giorno.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-divider fade-in"></div>
+
+    <div class="premium-intro fade-in">
+      <div class="premium-badge">Edizione Esclusiva</div>
+      <h2 class="premium-title">Il Metodo che trasformerà + 10.000 Italiani</h2>
+      <p class="premium-subtitle">La formula segreta per addominali scolpiti in tempo record</p>
+      <div class="premium-price">
+        <span class="old-price">€97</span>
+        <span class="new-price">€<span class="currency">27</span></span>
+      </div>
+      <div class="limited-time">⏰ Offerta Limitata - Solo 48h</div>
+    </div>
+
+    <div class="book-container fade-in">
+      <div class="book-3d">
+        <div class="book-cover">
+          <div class="book-overlay">
+            <div class="book-title">ADDOMINALI D'ADAMANTIO</div>
+            <div class="book-subtitle">La Guida Definitiva</div>
+            <div class="book-abs-graphic">💎</div>
+            <div class="book-author">by Simone Candotti</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="pre-cta-text fade-in">Solo per chi vuole fare colpo alla prova costume</p>
+    <div class="arrows-container fade-in"><span class="arrow">↓</span><span class="arrow">↓</span></div>
+
+    <a href="https://forms.gle/Z3YaWEKu4JtFs4YUA" class="cta-button fade-in" target="_blank" rel="noopener">OTTIENI ADDOMINALI D'ADAMANTIO ORA</a>
+  </div>
+
+  <script>
+    // Loader + fade-in iniziale
+    window.addEventListener('load', function () {
+      const loader = document.getElementById('pageLoader');
+      const body = document.body;
+      setTimeout(function () {
+        body.classList.add('loaded');
+        loader.classList.add('hidden');
+        setTimeout(function(){ loader.style.display='none'; }, 500);
+      }, 300);
+
+      document.querySelectorAll('.fade-in').forEach((el, i) => {
+        setTimeout(()=>{ el.style.animationPlayState='running'; }, i*150);
+      });
+    });
+
+    // Fallback se la pagina tarda a caricarsi
+    setTimeout(function(){
+      const loader=document.getElementById('pageLoader');const body=document.body;
+      if(!body.classList.contains('loaded')){
+        body.classList.add('loaded');loader.classList.add('hidden');
+        setTimeout(function(){ loader.style.display='none'; }, 500);
+      }
+    },3000);
+
+    // Slide-up observer
+    const io=new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); }});
+    },{threshold:0.2,rootMargin:'0px 0px -50px 0px'});
+    document.querySelectorAll('.slide-up').forEach(el=>io.observe(el));
+
+    // GPU fix mobile
+    if('ontouchstart' in window){ document.body.style.transform='translate3d(0,0,0)'; document.body.style.backfaceVisibility='hidden'; }
+  </script>
+</body>
+</html>
